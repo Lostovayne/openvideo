@@ -29,7 +29,7 @@ export function PresetCard({
 
   const inner = (
     <span
-      className="absolute bottom-3 left-[14px] font-display text-[16px] font-bold uppercase tracking-[0.02em] text-white leading-none"
+      className="absolute bottom-[15px] left-[14px] font-display text-[19px] font-bold uppercase tracking-[0.02em] text-white leading-none"
       style={{ textShadow: "0 1px 8px rgba(0,0,0,0.5)" }}
     >
       {label}

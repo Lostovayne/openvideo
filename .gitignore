@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local scratch / debug artifacts
+/scratchpad/
+/scratchpad_*.png
+
+# local agent tooling state
+/.commandcode/settings.json
+/.commandcode/taste/

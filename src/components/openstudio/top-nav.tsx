@@ -2,10 +2,9 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { LayoutGrid, Menu, X } from "lucide-react";
+import { Folder, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SearchInput } from "@/components/openstudio/search-input";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 
 export interface TopNavProps {
@@ -14,7 +13,7 @@ export interface TopNavProps {
 
 const NAV_ITEMS = [
   { id: "explore", label: "Explore", href: "/explore" },
-  { id: "video", label: "Video", href: "/video" },
+  { id: "video", label: "Video", href: "/video/create" },
   { id: "image", label: "Image", href: "/explore#tools" },
   { id: "audio", label: "Audio", href: "/explore#tools" },
 ] as const;
@@ -24,12 +23,9 @@ export function TopNav({ active = "explore" }: TopNavProps) {
 
   return (
     <header className="sticky top-0 z-40 bg-ground/95 backdrop-blur-sm">
-      <div className="flex h-[56px] items-center justify-between gap-3 px-4">
-        <div className="flex items-center gap-3 min-w-0">
-          <Link
-            href="/explore"
-            className="flex items-center gap-2.5 shrink-0 mr-1 md:mr-2.5"
-          >
+      <div className="flex h-[60px] items-center justify-between gap-3 px-4">
+        <div className="flex items-center gap-5 min-w-0">
+          <Link href="/explore" className="flex items-center gap-2.5 shrink-0">
             <span className="flex size-[30px] items-center justify-center rounded-[9px] bg-ink">
               <svg
                 viewBox="0 0 24 24"
@@ -44,7 +40,7 @@ export function TopNav({ active = "explore" }: TopNavProps) {
                 <circle cx="12" cy="12" r="2.6" fill="#0a0a0b" />
               </svg>
             </span>
-            <span className="font-sans text-[16px] font-semibold text-ink tracking-tight">
+            <span className="font-sans text-[16px] font-semibold text-ink">
               OpenStudio
             </span>
           </Link>
@@ -57,7 +53,7 @@ export function TopNav({ active = "explore" }: TopNavProps) {
                   key={item.id}
                   href={item.href}
                   className={cn(
-                    "rounded-[9px] px-3.5 py-2 font-sans text-[14px] font-medium transition-colors",
+                    "rounded-[10px] px-3.5 py-1.5 font-sans text-[14px] font-medium transition-colors",
                     isActive
                       ? "bg-surface-raised text-ink"
                       : "text-body hover:text-ink hover:bg-surface/70",
@@ -70,28 +66,32 @@ export function TopNav({ active = "explore" }: TopNavProps) {
           </nav>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           <SearchInput
             placeholder="Search"
             shortcut="⌘K"
-            className="hidden sm:flex w-[200px] lg:w-[216px]"
+            className="hidden sm:flex w-[220px]"
           />
 
-          <Button asChild variant="soft" size="default" className="hidden sm:inline-flex">
+          <Button
+            asChild
+            variant="secondary"
+            size="default"
+            className="hidden sm:inline-flex h-9"
+          >
             <Link href="/video/history">
-              <LayoutGrid className="size-3.5" />
+              <Folder className="size-3.5 fill-accent text-accent" />
               Assets
             </Link>
           </Button>
 
-          <Avatar
-            className="size-[38px]"
-            style={{
-              boxShadow: "0 0 0 2px var(--color-ground), 0 0 0 3.5px var(--color-accent)",
-            }}
+          <span
+            className="relative flex size-[40px] shrink-0 items-center justify-center rounded-full"
+            aria-hidden="true"
           >
-            <AvatarFallback>F</AvatarFallback>
-          </Avatar>
+            <span className="size-[32px] rounded-full bg-[linear-gradient(135deg,#d2f265_0%,#c3e958_50%,#b4de46_100%)]" />
+            <span className="pointer-events-none absolute inset-0 rounded-full shadow-[inset_0_0_0_1.5px_var(--color-accent)]" />
+          </span>
 
           <Button
             variant="soft"
@@ -127,9 +127,9 @@ export function TopNav({ active = "explore" }: TopNavProps) {
             <Link
               href="/video/history"
               onClick={() => setMobileOpen(false)}
-              className="inline-flex items-center gap-1.5 rounded-[9px] border border-line bg-surface px-3.5 py-2 text-[14px] font-medium text-ink"
+              className="inline-flex items-center gap-1.5 rounded-[9px] bg-surface-raised px-3.5 py-2 text-[14px] font-medium text-ink"
             >
-              <LayoutGrid className="size-3.5" />
+              <Folder className="size-3.5 fill-accent text-accent" />
               Assets
             </Link>
           </nav>

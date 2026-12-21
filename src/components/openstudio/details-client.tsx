@@ -2,19 +2,20 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
+  ArrowLeftRight,
+  ArrowUpRight,
   Check,
   Copy,
   Download,
   Heart,
-  LayoutGrid,
+  Image as ImageIcon,
   Maximize2,
   MoreHorizontal,
-  Music,
   Pause,
   Play,
-  Repeat2,
-  Share2,
+  Volume2,
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -22,10 +23,39 @@ import { Separator } from "@/components/ui/separator";
 import { VIDEO_DETAILS_SAMPLE } from "@/components/openstudio/data";
 import { cn } from "@/lib/utils";
 
-export function DetailsClient() {
+export interface DetailsOverlayProps {
+  mode?: "modal" | "page";
+}
+
+export function DetailsOverlay({ mode = "page" }: DetailsOverlayProps) {
+  const router = useRouter();
   const [playing, setPlaying] = React.useState(true);
   const [copied, setCopied] = React.useState(false);
   const [liked, setLiked] = React.useState(false);
+
+  const handleClose = React.useCallback(() => {
+    if (mode === "modal") {
+      router.back();
+    } else {
+      router.push("/video/history");
+    }
+  }, [mode, router]);
+
+  React.useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") handleClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [handleClose]);
+
+  React.useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, []);
 
   const handleCopy = async () => {
     try {
@@ -47,14 +77,29 @@ export function DetailsClient() {
   ];
 
   return (
-    <main className="grid min-h-[calc(100vh-56px)] grid-cols-1 border-t border-line lg:grid-cols-[1fr_348px]">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Video details"
+      className="fixed inset-0 z-50 flex flex-col overflow-y-auto lg:flex-row"
+    >
+      {/* Dimmed backdrop over the current view */}
+      <button
+        type="button"
+        aria-label="Close details"
+        tabIndex={-1}
+        onClick={handleClose}
+        className="absolute inset-0 cursor-default bg-[#060708]/85"
+      />
+
       {/* Left Video Player */}
-      <div className="flex p-4 lg:py-[22px] lg:pl-[22px] lg:pr-[18px]">
+      <div className="pointer-events-none relative flex flex-1 shrink-0 items-center justify-center p-4 py-8 lg:p-10">
         <div
-          className="relative min-h-[420px] flex-1 overflow-hidden rounded-[14px] lg:min-h-[790px]"
+          className="pointer-events-auto relative aspect-video w-full overflow-hidden rounded-[14px]"
           style={{
+            width: "min(100%, calc((100dvh - 80px) * 16 / 9))",
             background:
-              "linear-gradient(180deg, #f6b17e 0%, #e0654a 32%, #9a4a6e 58%, #232f5c 82%, #131b38 100%)",
+              "linear-gradient(180deg, #f2ba8b 0%, #e89d77 11%, #e18769 20%, #d9705a 28%, #b36164 37%, #8f516b 46%, #6d416e 55%, #513862 63%, #363055 72%, #1b2647 81%, #151e38 90%, #080b16 100%)",
           }}
         >
           <div
@@ -85,17 +130,17 @@ export function DetailsClient() {
                 style={{ width: `${VIDEO_DETAILS_SAMPLE.progress}%` }}
               />
             </div>
-            <Music className="size-4 opacity-90 shrink-0" />
+            <Volume2 className="size-4 opacity-90 shrink-0" />
             <Maximize2 className="size-4 opacity-90 shrink-0" />
           </div>
         </div>
       </div>
 
       {/* Right Detail Rail */}
-      <aside className="flex flex-col gap-3.5 border-t border-line bg-ground p-[18px] lg:border-t-0 lg:border-l">
+      <aside className="relative flex w-full shrink-0 flex-col gap-4 border-t border-line bg-panel p-4 lg:h-full lg:w-[348px] lg:overflow-y-auto lg:border-t-0 lg:border-l">
         {/* Author Header */}
         <div className="flex items-center gap-3">
-          <span className="size-10 shrink-0 rounded-full bg-accent" />
+          <span className="size-9 shrink-0 rounded-full bg-accent" />
           <div className="min-w-0">
             <div className="truncate text-[14px] font-semibold text-ink">
               {VIDEO_DETAILS_SAMPLE.author}
@@ -104,17 +149,18 @@ export function DetailsClient() {
               {VIDEO_DETAILS_SAMPLE.role}
             </div>
           </div>
-          <Link
-            href="/video/history"
+          <button
+            type="button"
+            onClick={handleClose}
             aria-label="Close details"
-            className="ml-auto flex size-9 items-center justify-center rounded-[9px] text-body hover:bg-surface-raised hover:text-ink transition-colors"
+            className="ml-auto flex size-9 items-center justify-center rounded-[9px] text-body hover:bg-surface-raised hover:text-ink transition-colors cursor-pointer"
           >
             <X className="size-[18px]" />
-          </Link>
+          </button>
         </div>
 
         {/* Prompt Card */}
-        <div className="rounded-[12px] border border-line bg-panel p-4">
+        <div className="rounded-[12px] border border-line bg-surface p-4">
           <div className="mb-2.5 flex items-center justify-between">
             <span className="text-[11px] font-semibold tracking-[0.08em] text-faint uppercase">
               Prompt
@@ -143,11 +189,11 @@ export function DetailsClient() {
         </div>
 
         {/* Specs Card */}
-        <div className="rounded-[12px] border border-line bg-panel py-1">
+        <div className="rounded-[12px] border border-line bg-surface py-1">
           {specs.map((row, idx) => (
             <React.Fragment key={row.k}>
               {idx > 0 && <Separator className="bg-line" />}
-              <div className="flex items-center justify-between px-4 py-3 text-[14px]">
+              <div className="flex items-center justify-between px-4 py-2.5 text-[14px]">
                 <span className="text-body">{row.k}</span>
                 <span className="font-semibold text-ink">{row.v}</span>
               </div>
@@ -156,45 +202,50 @@ export function DetailsClient() {
         </div>
 
         {/* Actions */}
-        <div className="mt-auto flex flex-col gap-2.5 pt-4">
+        <div className="mt-auto flex flex-col gap-2 pt-4">
           <div className="flex gap-2.5">
-            <Button asChild variant="primary" size="action" className="flex-1">
-              <Link href="/video">
-                <Repeat2 className="size-4" />
+            <Button
+              asChild
+              variant="primary"
+              size="action"
+              className="h-11 flex-1 shadow-[0_3px_0_0_#85a402]"
+            >
+              <Link href="/video/create">
+                <ArrowLeftRight className="size-4" />
                 Recreate
               </Link>
             </Button>
-            <Button asChild variant="soft" size="action" className="flex-1">
+            <Button asChild variant="secondary" size="action" className="h-11 flex-1">
               <Link href="/video/presets">
-                <LayoutGrid className="size-4" />
+                <ImageIcon className="size-4" />
                 Reference
               </Link>
             </Button>
           </div>
 
           <div className="flex gap-2.5">
-            <Button variant="soft" size="action" className="flex-1">
+            <Button variant="secondary" size="action" className="h-11 flex-1">
               <Download className="size-4" />
               Download
             </Button>
             <Button
-              variant="soft"
+              variant="secondary"
               size="icon"
               aria-label={liked ? "Unlike video" : "Like video"}
               onClick={() => setLiked((prev) => !prev)}
-              className={cn(liked && "text-accent")}
+              className={cn("size-11", liked && "text-accent")}
             >
               <Heart className={cn("size-4", liked && "fill-current")} />
             </Button>
-            <Button variant="soft" size="icon" aria-label="Share video">
-              <Share2 className="size-4" />
+            <Button variant="secondary" size="icon" aria-label="Share video" className="size-11">
+              <ArrowUpRight className="size-4" />
             </Button>
-            <Button variant="soft" size="icon" aria-label="More options">
+            <Button variant="secondary" size="icon" aria-label="More options" className="size-11">
               <MoreHorizontal className="size-4" />
             </Button>
           </div>
         </div>
       </aside>
-    </main>
+    </div>
   );
 }

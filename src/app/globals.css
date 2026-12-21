@@ -4,16 +4,16 @@
 :root {
   /* Colors */
   --color-ground: #0a0a0b;
-  --color-panel: #111113;
-  --color-surface: #17171a;
-  --color-surface-raised: #212126;
-  --color-line: #26262c;
+  --color-panel: #111214;
+  --color-surface: #16171a;
+  --color-surface-raised: #1f2024;
+  --color-line: #24262b;
   --color-ink: #f4f4f0;
   --color-body: #a6a6af;
-  --color-faint: #71717c;
-  --color-accent: #cdf322;
-  --color-accent-ink: #171d02;
-  --color-accent-soft: rgba(205, 243, 34, 0.13);
+  --color-faint: #7b7e86;
+  --color-accent: #d1fe17;
+  --color-accent-ink: #111502;
+  --color-accent-soft: rgba(209, 254, 23, 0.13);
 
   /* Radii */
   --radius-input: 10px;
@@ -116,8 +116,8 @@
   --radius: var(--radius);
 
   /* Fonts */
-  --font-sans: var(--font-geist-sans), "Geist", "Inter", sans-serif;
-  --font-display: var(--font-oswald), "Oswald", "Arial Narrow", sans-serif;
+  --font-sans: var(--font-inter), var(--font-geist-sans), "Inter", "Geist", sans-serif;
+  --font-display: var(--font-roboto-condensed), "Roboto Condensed", "Arial Narrow", sans-serif;
   --font-mono: var(--font-geist-mono), monospace;
 
   /* Type scale */

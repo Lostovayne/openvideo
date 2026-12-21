@@ -17,7 +17,7 @@ export function ToolCard({ hot = false, icon: Icon, title, desc, href }: ToolCar
     <Link
       href={href}
       className={cn(
-        "relative flex flex-col gap-1.5 rounded-[14px] border bg-panel p-[18px] text-left transition-colors hover:bg-surface/80",
+        "relative flex flex-col rounded-[14px] border bg-surface p-[17px] text-left transition-colors hover:bg-surface-raised/50",
         hot ? "border-accent" : "border-line hover:border-body/40",
       )}
     >
@@ -25,16 +25,18 @@ export function ToolCard({ hot = false, icon: Icon, title, desc, href }: ToolCar
         <Badge
           variant="lime"
           size="sm"
-          className="absolute top-[14px] right-[14px] px-2 text-[11px] font-bold tracking-[0.02em]"
+          className="absolute top-[18px] right-[18px] h-5 rounded-[8px] px-2 text-[11px] font-bold tracking-[0.02em]"
         >
           NEW
         </Badge>
       )}
-      <Icon className="size-5 text-ink mb-0.5" strokeWidth={1.75} />
-      <h3 className="font-sans text-[16px] font-semibold text-ink leading-snug">
-        {title}
-      </h3>
-      <p className="font-sans text-[13px] text-faint leading-[1.45]">{desc}</p>
+      <Icon className="size-5 text-accent" strokeWidth={1.75} />
+      <div className="mt-[22px]">
+        <h3 className="font-sans text-[16px] font-semibold text-ink leading-[1.3]">
+          {title}
+        </h3>
+        <p className="mt-0.5 font-sans text-[13px] text-faint leading-[1.4]">{desc}</p>
+      </div>
     </Link>
   );
 }

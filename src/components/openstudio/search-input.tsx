@@ -27,18 +27,21 @@ export function SearchInput({
   return (
     <div
       className={cn(
-        "relative flex h-10 min-w-[200px] items-center rounded-[10px] border border-line bg-surface text-faint focus-within:border-accent/60 transition-colors",
+        "relative flex h-9 min-w-[200px] items-center rounded-[10px] border border-line bg-surface text-faint focus-within:border-accent/60 transition-colors",
         className,
       )}
     >
-      <Search className="pointer-events-none absolute left-3 size-3.5 text-faint" />
+      <Search className="pointer-events-none absolute left-3 size-4 text-faint" />
       <Input
         value={value}
         onChange={(e) => onChange?.(e.target.value)}
         placeholder={placeholder}
-        className="h-full w-full border-0 bg-transparent pl-9 pr-11 text-[14px] text-ink placeholder:text-faint shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
+        className={cn(
+          "h-full w-full border-0 bg-transparent pl-9 text-[14px] text-ink placeholder:text-[#7d8087] shadow-none focus-visible:ring-0 focus-visible:ring-offset-0",
+          showClear && value ? "pr-10" : shortcut ? "pr-[62px]" : "pr-3",
+        )}
       />
-      {showClear ? (
+      {showClear && value ? (
         <button
           type="button"
           onClick={() => {
@@ -51,9 +54,16 @@ export function SearchInput({
           <X className="size-3" />
         </button>
       ) : shortcut ? (
-        <kbd className="pointer-events-none absolute right-2.5 rounded-[6px] border border-line bg-surface-raised px-1.5 py-0.5 font-sans text-[11px] text-body leading-none">
-          {shortcut}
-        </kbd>
+        <span className="pointer-events-none absolute right-[9px] flex items-center gap-[3px]">
+          {Array.from(shortcut).map((key, index) => (
+            <kbd
+              key={`${key}-${index}`}
+              className="flex size-5 items-center justify-center rounded-[5px] bg-surface-raised font-sans text-[11px] leading-none text-body"
+            >
+              {key}
+            </kbd>
+          ))}
+        </span>
       ) : null}
     </div>
   );

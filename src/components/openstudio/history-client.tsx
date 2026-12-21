@@ -33,7 +33,7 @@ export function HistoryClient() {
             </Link>
           </Button>
           <Button asChild variant="ghost" size="default">
-            <Link href="/video">
+            <Link href="/video/create">
               <BookOpen className="size-3.5" />
               How it works
             </Link>

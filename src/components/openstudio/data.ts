@@ -13,7 +13,12 @@ export type PresetTone =
   | "ocean"
   | "ruby"
   | "slate"
-  | "lime";
+  | "lime"
+  | "frost"
+  | "ember"
+  | "cobalt"
+  | "velvet"
+  | "sunlit";
 
 export const PRESET_GRADIENTS: Record<PresetTone, string> = {
   general: "linear-gradient(150deg, #454b55, #17181d 55%, #3d3222)",
@@ -31,6 +36,11 @@ export const PRESET_GRADIENTS: Record<PresetTone, string> = {
   ruby: "linear-gradient(160deg, #e5484d, #7a1020 70%)",
   slate: "linear-gradient(160deg, #4a5058, #22252b 70%)",
   lime: "linear-gradient(160deg, #e6f5a0, #9ec22e 70%)",
+  frost: "linear-gradient(160deg, #d8ecf7, #7fb4d6 60%, #1f3a52)",
+  ember: "linear-gradient(160deg, #f7b267, #d95d2a 60%, #3a120a)",
+  cobalt: "linear-gradient(160deg, #5b7cfa, #2a3fa8 65%, #101530)",
+  velvet: "linear-gradient(160deg, #b06ab3, #5b1d6e 65%, #1a0a24)",
+  sunlit: "linear-gradient(160deg, #ffe2a8, #e0a34e 65%, #6b3f12)",
 };
 
 export interface PresetItem {
@@ -55,6 +65,11 @@ export const ALL_PRESETS: PresetItem[] = [
   { tone: "ruby", label: "Ruby Pulse", models: ["Aurora 2.0", "Aurora 2.0 Turbo"] },
   { tone: "slate", label: "Steel Veil", models: ["Aurora 2.0", "Drift 1.5 Fast", "Drift 1.5"] },
   { tone: "lime", label: "Acid Lime", models: ["Aurora 2.0", "Aurora 2.0 Turbo"] },
+  { tone: "frost", label: "Frost Bloom", models: ["Aurora 2.0", "Aurora 2.0 Turbo", "Lumen Pro"] },
+  { tone: "ember", label: "Ember Drift", models: ["Aurora 2.0", "Drift 1.5 Fast", "Drift 1.5"] },
+  { tone: "cobalt", label: "Cobalt Dust", models: ["Aurora 2.0", "Aurora 2.0 Turbo"] },
+  { tone: "velvet", label: "Velvet Fog", models: ["Aurora 2.0", "Lumen Pro"] },
+  { tone: "sunlit", label: "Sunlit Grain", models: ["Aurora 2.0", "Drift 1.5", "Lumen Pro"] },
 ];
 
 export const TRENDING_PRESETS = [
